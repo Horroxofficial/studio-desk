@@ -1,0 +1,169 @@
+/* Color variables (like constants you can tweak in one place) */
+:root {
+  --paper: #f2ede4;
+  --paper-dot: rgba(24, 22, 19, 0.14);
+  --ink: #181613;
+  --asphalt: #111214;
+  --asphalt-line: rgba(255, 255, 255, 0.08);
+  --chalk: #eceae4;
+  --muted: #8b8d92;
+  --accent: #d9f94f;
+}
+
+/* Reset browser default spacing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--asphalt);
+  color: var(--chalk);
+  overflow: hidden;
+}
+
+/* View switching: hide inactive sections */
+.view {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+.view.is-active {
+  display: grid;
+}
+
+/* The 50/50 split desk */
+#view-desk.is-active {
+  grid-template-columns: 1fr 1fr;
+}
+
+.half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  overflow: hidden;
+}
+
+/* Left half: warm archival paper + subtle dot grid */
+.half-creative {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  border-right: 1px solid rgba(24, 22, 19, 0.15);
+}
+
+/* Right half: matte dark asphalt */
+.half-tech {
+  background-color: var(--asphalt);
+  background-image:
+    linear-gradient(var(--asphalt-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--asphalt-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--chalk);
+}
+
+/* Corner headers inside each half */
+.half-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.brand {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  opacity: 0.65;
+}
+
+.route {
+  color: var(--accent);
+}
+
+.print-stage,
+.globe-stage {
+  position: relative;
+  flex: 1;
+}
+
+.clocks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  padding-top: 12px;
+  border-top: 1px solid var(--asphalt-line);
+}
+
+/* Centered floating pill switcher */
+.switcher {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(17, 18, 20, 0.88);
+  border: 1px solid var(--asphalt-line);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  z-index: 50;
+}
+
+.switcher button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.switcher button.is-active {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Mobile: stack top/bottom instead of squishing side-by-side */
+@media (max-width: 820px) {
+  html, body {
+    overflow: auto;
+  }
+
+  #view-desk.is-active {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .half {
+    min-height: 55vh;
+  }
+
+  .half-creative {
+    border-right: none;
+    border-bottom: 1px solid rgba(24, 22, 19, 0.15);
+  }
+}
