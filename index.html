@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width", initial-scale="1.0" />
+    <title>ERIMINUOLUWA — Studio Desk</title>
+    <link rel="stylesheet" href="styles/main.css"/>
+</head>
+
+<body>
+    <!--View Switcher-->
+    <nav class="switcher" aria-label="Primary navigation">
+        <button data-view="desk" class="is-active">DESK</button>
+        <button data-view="fits">FITS</button>
+        <button data-view="builds">BUILDS</button>
+        <button data-view="info">INFO</button>
+    </nav>
+
+    <!--Main Desk-->
+    <main id="view-desk" class="view is-active">
+        <section class="half half-creative" aria-label="Creative desk">
+            <header class="half-head">
+                <span class="brand">ERI</span>
+                <span class="meta">ERIMINUOLUWA · 01 / CREATIVE</span>
+            </header>
+            <div id="print-stage" class="print-stage"></div>
+        </section>
+
+        <section class="half half-tech" aria-label="Tech desk">
+            <header class="half-head">
+                <span class="meta">02 / TECH — SYSTEM</span>
+                <span class="route">LOS → YQR → YOW</span>
+            </header>
+            <div id="globe-stage" class="globe-stage"></div>
+            <div id="city-clocks" class="clocks"></div>
+        </section>
+
+        <!--Other Views-->
+        <section id="view-fits" class="view"></section>
+        <section id="view-builds" class="view"></section>
+        <section id="view-info" class="view"></section>
+    </main>
+</body>
+</html>
