@@ -167,3 +167,40 @@ html, body {
     border-bottom: 1px solid rgba(24, 22, 19, 0.15);
   }
 }
+
+/* print cards */
+.print {
+  position: absolute;
+  width: 170px;
+  background: #fff;
+  padding: 6px 6px 20px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.print:active {
+  cursor: grabbing;
+}
+
+.print img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #ddd6c8;
+  display: block;
+}
+
+.print figcaption {
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Keep clocks clear of the floating switcher pill */
+.half-tech {
+  padding-bottom: 78px;
+}
