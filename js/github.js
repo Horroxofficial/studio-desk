@@ -11,7 +11,7 @@ async function loadRepos() {
     if (!res.ok) throw new Error("GitHub API unavailable");
     const repos = await res.json();
     // Filter out any repo containing "hemit" (case-insensitive)
-    return repos.filter((r) => !/hemit/i.test(r.name));
+    return repos.filter((r) => !/hermit/i.test(r.name));
   } catch {
     return [];
   }
